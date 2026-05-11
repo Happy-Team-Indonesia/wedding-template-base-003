@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO — updated by main.js via config -->
+  <title>Wedding Invitation</title>
+  <meta id="meta-desc"    name="description"        content="" />
+  <meta id="meta-og-title" property="og:title"       content="" />
+  <meta id="meta-og-desc"  property="og:description" content="" />
+  <meta id="meta-og-img"   property="og:image"       content="" />
+  <meta id="meta-og-url"   property="og:url"         content="" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+
+  <!-- Fonts injected dynamically by main.js -->
+  <link id="google-fonts-link" rel="stylesheet" href="" />
+
+  
+
+  <script type="module" crossorigin src="./assets/main-DnrYu3zL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-sdRA38hq.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       INTRO OVERLAY — buka undangan card
+       ============================================================ -->
+  <div id="intro-overlay" class="intro-overlay" aria-modal="true" role="dialog" aria-label="Buka Undangan">
+    <div class="intro-card">
+      <div class="intro-ornament-top"></div>
+
+      <p class="intro-label">The Wedding of</p>
+      <div id="intro-initial"  class="intro-initial"></div>
+      <h1 id="intro-names"    class="intro-names"></h1>
+      <p  id="intro-hashtag"  class="intro-hashtag"></p>
+
+      <div class="intro-ornament-line"></div>
+
+      <!-- Personalized guest name — shown when ?to=Name is present -->
+      <div id="intro-guest-wrap" class="intro-guest-wrap" hidden>
+        <span class="intro-guest-label">Kepada Yth.,</span>
+        <p id="intro-guest" class="intro-guest"></p>
+      </div>
+
+      <button id="btn-open-invitation" class="btn-open" type="button">
+        <span class="btn-open-icon">✉</span>
+        <span>Buka Undangan</span>
+      </button>
+
+      <div class="intro-ornament-bottom"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT — revealed after overlay dismiss
+       ============================================================ -->
+  <main id="main-content" class="main-content" aria-hidden="true">
+
+    <!-- ── 1. OPENING ────────────────────────────────────────── -->
+    <section id="section-opening" class="wedding-section section-opening">
+      <div class="opening-bg-overlay"></div>
+      <div id="opening-photo-bg" class="opening-photo-bg"></div>
+      <div class="opening-content reveal" data-aos="fade-up" data-aos-duration="900">
+        <p  id="opening-title"   class="opening-title"></p>
+        <div id="opening-initial" class="opening-initial"></div>
+        <h1 id="opening-names"  class="opening-names"></h1>
+        <p  id="opening-hashtag" class="opening-hashtag"></p>
+        <div class="opening-scroll-hint">
+          <span class="scroll-hint-line"></span>
+          <span class="scroll-hint-text">Scroll</span>
+          <span class="scroll-hint-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SIDEBAR LAYOUT (primary sticky left + secondary scroll right) ── -->
+    <div class="kat-layout">
+
+      <!-- Primary Pane — sticky sidebar on desktop -->
+      <aside id="primary-pane" class="primary-pane" aria-hidden="true">
+        <div class="primary-pane-inner">
+          <div class="orn-corner-tl" aria-hidden="true"></div>
+          <div class="orn-corner-tr" aria-hidden="true"></div>
+          <div class="orn-corner-bl" aria-hidden="true"></div>
+          <div class="orn-corner-br" aria-hidden="true"></div>
+          <p class="primary-label">The Wedding of</p>
+          <div id="primary-initial" class="primary-initial"></div>
+          <h2 id="primary-names"   class="primary-names"></h2>
+          <div class="primary-divider-line"></div>
+          <p id="primary-hashtag" class="primary-hashtag"></p>
+          <p id="primary-date"    class="primary-date"></p>
+        </div>
+      </aside>
+
+      <!-- Secondary Pane — all scrollable sections -->
+      <div id="secondary-pane" class="secondary-pane">
+
+    <!-- ── 2. QUOTE / AYAT ────────────────────────────────────── -->
+    <section id="section-quote" class="wedding-section section-quote">
+      <div class="container-narrow reveal" data-aos="fade-up" data-aos-duration="800">
+        <div class="quote-decoration-top">❧</div>
+        <blockquote id="quote-text"        class="quote-text"></blockquote>
+        <p          id="quote-translation" class="quote-translation"></p>
+        <cite       id="quote-source"      class="quote-source"></cite>
+        <div class="quote-decoration-bottom">❧</div>
+      </div>
+    </section>
+
+    <!-- ── 3. PROFILE ────────────────────────────────────────── -->
+    <section id="section-profile" class="wedding-section section-profile">
+      <div class="section-header reveal" data-aos="fade-up" data-aos-duration="700">
+        <p class="section-label">Mempelai</p>
+        <h2 class="section-title">Kedua Mempelai</h2>
+        <div class="ornament-divider"><span class="ornament-icon">♥</span></div>
+      </div>
+      <div class="profile-grid reveal" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100">
+        <!-- Groom card -->
+        <div class="profile-card" id="profile-groom">
+          <div class="profile-photo-wrap">
+            <img id="groom-photo" class="profile-photo" src="" alt="" loading="lazy" />
+            <div class="profile-photo-frame"></div>
+          </div>
+          <p  id="groom-label"    class="profile-gender-label">Mempelai Pria</p>
+          <h3 id="groom-fullname" class="profile-fullname"></h3>
+          <p  id="groom-parent"   class="profile-parent"></p>
+          <a  id="groom-ig"       class="profile-instagram" href="#" target="_blank" rel="noopener">
+            <svg class="ig-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span id="groom-ig-name"></span>
+          </a>
+        </div>
+
+        <!-- Divider (heart) -->
+        <div class="profile-divider" aria-hidden="true">
+          <div class="profile-heart">♥</div>
+        </div>
+
+        <!-- Bride card -->
+        <div class="profile-card" id="profile-bride">
+          <div class="profile-photo-wrap">
+            <img id="bride-photo" class="profile-photo" src="" alt="" loading="lazy" />
+            <div class="profile-photo-frame"></div>
+          </div>
+          <p  id="bride-label"    class="profile-gender-label">Mempelai Wanita</p>
+          <h3 id="bride-fullname" class="profile-fullname"></h3>
+          <p  id="bride-parent"   class="profile-parent"></p>
+          <a  id="bride-ig"       class="profile-instagram" href="#" target="_blank" rel="noopener">
+            <svg class="ig-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span id="bride-ig-name"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. SAVE THE DATE + COUNTDOWN ──────────────────────── -->
+    <section id="section-savethedate" class="wedding-section section-savethedate">
+      <div class="container-narrow text-center reveal" data-aos="fade-up" data-aos-duration="700">
+        <p class="section-label">Tandai Kalendermu</p>
+        <h2 class="section-title">Save the Date</h2>
+        <div class="ornament-divider"><span class="ornament-icon">◈</span></div>
+        <p id="std-date-display" class="std-date-text"></p>
+
+        <!-- Countdown Timer -->
+        <div id="countdown-grid" class="countdown-grid" aria-live="polite" aria-atomic="true">
+          <div class="countdown-item">
+            <span id="cd-days"    class="countdown-number">00</span>
+            <span class="countdown-label">Hari</span>
+          </div>
+          <div class="countdown-sep" aria-hidden="true">:</div>
+          <div class="countdown-item">
+            <span id="cd-hours"   class="countdown-number">00</span>
+            <span class="countdown-label">Jam</span>
+          </div>
+          <div class="countdown-sep" aria-hidden="true">:</div>
+          <div class="countdown-item">
+            <span id="cd-minutes" class="countdown-number">00</span>
+            <span class="countdown-label">Menit</span>
+          </div>
+          <div class="countdown-sep" aria-hidden="true">:</div>
+          <div class="countdown-item">
+            <span id="cd-seconds" class="countdown-number">00</span>
+            <span class="countdown-label">Detik</span>
+          </div>
+        </div>
+
+        <!-- Add to Calendar Buttons -->
+        <div id="calendar-buttons" class="calendar-buttons">
+          <a id="btn-gcal" class="btn-calendar btn-gcal" href="#" target="_blank" rel="noopener">
+            <svg class="btn-cal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+            Google Calendar
+          </a>
+          <button id="btn-ics" class="btn-calendar btn-ics" type="button">
+            <svg class="btn-cal-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+            Apple / .ics
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5. EVENTS ─────────────────────────────────────────── -->
+    <section id="section-events" class="wedding-section section-events">
+      <div class="section-header reveal" data-aos="fade-up" data-aos-duration="700">
+        <p class="section-label">Hari Istimewa</p>
+        <h2 class="section-title">Acara Pernikahan</h2>
+        <div class="ornament-divider"><span class="ornament-icon">❦</span></div>
+      </div>
+      <div id="events-list" class="events-list reveal" data-aos="fade-up" data-aos-delay="120" data-aos-duration="750"></div>
+    </section>
+
+    <!-- ── 6. DRESSWELL ──────────────────────────────────────── -->
+    <section id="section-dresswell" class="wedding-section section-dresswell">
+      <div class="container-narrow reveal" data-aos="fade-up" data-aos-duration="700">
+        <div class="section-header">
+          <p class="section-label">Dress Code</p>
+          <h2 class="section-title">Tata Busana</h2>
+          <div class="ornament-divider"><span class="ornament-icon">◈</span></div>
+        </div>
+
+        <div id="dresswell-palette"   class="dresswell-palette"></div>
+        <div class="dresswell-guides">
+          <div class="dresswell-guide" id="dresswell-male">
+            <div class="dresswell-guide-icon" aria-hidden="true">♂</div>
+            <h4 class="dresswell-guide-title">Pria</h4>
+            <p  id="dresswell-male-text" class="dresswell-guide-text"></p>
+          </div>
+          <div class="dresswell-guide" id="dresswell-female">
+            <div class="dresswell-guide-icon" aria-hidden="true">♀</div>
+            <h4 class="dresswell-guide-title">Wanita</h4>
+            <p  id="dresswell-female-text" class="dresswell-guide-text"></p>
+          </div>
+        </div>
+        <p id="dresswell-notes" class="dresswell-notes"></p>
+      </div>
+    </section>
+
+    <!-- ── 7. RUNDOWN ────────────────────────────────────────── -->
+    <section id="section-rundown" class="wedding-section section-rundown">
+      <div class="section-header reveal" data-aos="fade-up" data-aos-duration="700">
+        <p class="section-label">Jadwal Acara</p>
+        <h2 class="section-title">Rundown</h2>
+        <div class="ornament-divider"><span class="ornament-icon">◈</span></div>
+      </div>
+      <div class="container-narrow">
+        <ol id="rundown-list" class="rundown-list reveal" aria-label="Jadwal Acara" data-aos="fade-up" data-aos-delay="100" data-aos-duration="750"></ol>
+      </div>
+    </section>
+
+    <!-- ── 8. RSVP ───────────────────────────────────────────── -->
+    <section id="section-rsvp" class="wedding-section section-rsvp">
+      <div class="container-narrow reveal" data-aos="fade-up" data-aos-duration="700">
+        <div class="section-header">
+          <p class="section-label">Konfirmasi Kehadiran</p>
+          <h2 class="section-title">RSVP</h2>
+          <div class="ornament-divider"><span class="ornament-icon">♥</span></div>
+          <p id="rsvp-deadline-note" class="rsvp-deadline-note"></p>
+        </div>
+
+        <form id="rsvp-form" class="rsvp-form" novalidate>
+          <div class="form-group">
+            <label for="rsvp-name" class="form-label">Nama Lengkap <span aria-hidden="true">*</span></label>
+            <input id="rsvp-name" name="name" type="text" class="form-input" placeholder="Masukkan nama Anda" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <fieldset class="form-fieldset">
+              <legend class="form-label">Kehadiran <span aria-hidden="true">*</span></legend>
+              <div class="form-radio-group">
+                <label class="form-radio-label">
+                  <input type="radio" name="attendance" value="hadir" required />
+                  <span class="form-radio-custom"></span>
+                  Insyaallah Hadir
+                </label>
+                <label class="form-radio-label">
+                  <input type="radio" name="attendance" value="tidak" />
+                  <span class="form-radio-custom"></span>
+                  Tidak Dapat Hadir
+                </label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="form-group" id="rsvp-guest-group">
+            <label for="rsvp-guests" class="form-label">Jumlah Tamu</label>
+            <select id="rsvp-guests" name="guests" class="form-input form-select">
+              <option value="1">1 orang</option>
+              <option value="2">2 orang</option>
+              <option value="3">3 orang</option>
+              <option value="4">4 orang</option>
+              <option value="5+">5+ orang</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rsvp-phone" class="form-label">No. WhatsApp (opsional)</label>
+            <input id="rsvp-phone" name="phone" type="tel" class="form-input" placeholder="Contoh: 08123456789" autocomplete="tel" />
+          </div>
+          <button type="submit" id="rsvp-submit" class="btn-primary btn-full">
+            <span class="btn-text">Kirim RSVP</span>
+            <span class="btn-loading hidden" aria-hidden="true">
+              <span class="spinner"></span> Mengirim...
+            </span>
+          </button>
+          <p id="rsvp-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── 9. GALLERY ────────────────────────────────────────── -->
+    <section id="section-gallery" class="wedding-section section-gallery">
+      <div class="section-header reveal" data-aos="fade-up" data-aos-duration="700">
+        <p class="section-label">Momen Bersama</p>
+        <h2 class="section-title">Galeri Foto</h2>
+        <div class="ornament-divider"><span class="ornament-icon">◈</span></div>
+      </div>
+      <!-- Gallery container — filled by gallery.js based on config.gallery.style -->
+      <div id="gallery-container" class="gallery-container reveal" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800"></div>
+      <!-- Lightbox (used by magnifier mode) -->
+      <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Foto Galeri">
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup">✕</button>
+        <button id="lightbox-prev"  class="lightbox-nav lightbox-prev" type="button" aria-label="Foto Sebelumnya">‹</button>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+        <button id="lightbox-next"  class="lightbox-nav lightbox-next" type="button" aria-label="Foto Selanjutnya">›</button>
+        <p id="lightbox-counter" class="lightbox-counter"></p>
+      </div>
+    </section>
+
+    <!-- ── 10. FOOTAGE (YOUTUBE) ─────────────────────────────── -->
+    <section id="section-footage" class="wedding-section section-footage">
+      <div class="container-narrow reveal" data-aos="fade-up" data-aos-duration="700">
+        <div class="section-header">
+          <p class="section-label">Pre-Wedding</p>
+          <h2 id="footage-title" class="section-title"></h2>
+          <div class="ornament-divider"><span class="ornament-icon">▶</span></div>
+        </div>
+        <div id="footage-player" class="footage-player">
+          <!-- YouTube embed injected by footage.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 11. OUR STORY ─────────────────────────────────────── -->
+    <section id="section-story" class="wedding-section section-story">
+      <div class="section-header reveal" data-aos="fade-up" data-aos-duration="700">
+        <p class="section-label">Perjalanan Cinta</p>
+        <h2 class="section-title">Our Story</h2>
+        <div class="ornament-divider"><span class="ornament-icon">♥</span></div>
+      </div>
+      <div class="story-layout reveal" data-aos="fade-up" data-aos-delay="120" data-aos-duration="800">
+        <!-- Story photo slider -->
+        <div class="story-slider-wrap">
+          <div id="story-slider" class="story-slider" role="region" aria-label="Foto Story">
+            <!-- Slides injected by story.js -->
+          </div>
+          <button id="story-prev" class="story-nav story-prev" type="button" aria-label="Foto Sebelumnya">‹</button>
+          <button id="story-next" class="story-nav story-next" type="button" aria-label="Foto Selanjutnya">›</button>
+          <div id="story-dots" class="story-dots" aria-hidden="true"></div>
+        </div>
+        <!-- Story text -->
+        <div class="story-text-wrap">
+          <p id="story-content" class="story-content"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 12. WEDDING GIFT ──────────────────────────────────── -->
+    <section id="section-gift" class="wedding-section section-gift">
+      <div class="section-header reveal" data-aos="fade-up" data-aos-duration="700">
+        <p class="section-label">Wedding Gift</p>
+        <h2 class="section-title">Hadiah Pernikahan</h2>
+        <div class="ornament-divider"><span class="ornament-icon">◈</span></div>
+        <p class="section-desc">Doa restu Anda adalah hadiah terindah bagi kami. Jika Anda bermaksud memberikan hadiah, dapat melalui rekening berikut:</p>
+      </div>
+      <div id="gift-list" class="gift-list reveal" data-aos="fade-up" data-aos-delay="120" data-aos-duration="750"></div>
+    </section>
+
+    <!-- ── 13. WEDDING WISHES ────────────────────────────────── -->
+    <section id="section-wishes" class="wedding-section section-wishes">
+      <div class="container-narrow">
+        <div class="section-header reveal" data-aos="fade-up" data-aos-duration="700">
+          <p class="section-label">Doa & Harapan</p>
+          <h2 class="section-title">Ucapan Pernikahan</h2>
+          <div class="ornament-divider"><span class="ornament-icon">♥</span></div>
+        </div>
+
+        <!-- Wishes display -->
+        <div id="wishes-list" class="wishes-list reveal" aria-live="polite" aria-label="Daftar ucapan" data-aos="fade-up" data-aos-delay="100"></div>
+
+        <!-- Wishes form -->
+        <form id="wishes-form" class="wishes-form reveal" novalidate data-aos="fade-up" data-aos-delay="200">
+          <h3 class="wishes-form-title">Sampaikan Ucapan</h3>
+          <div class="form-group">
+            <label for="wish-name" class="form-label">Nama <span aria-hidden="true">*</span></label>
+            <input id="wish-name" name="name" type="text" class="form-input" placeholder="Nama Anda" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="wish-message" class="form-label">Ucapan <span aria-hidden="true">*</span></label>
+            <textarea id="wish-message" name="message" class="form-input form-textarea" placeholder="Tulis ucapan dan doa untuk mempelai..." rows="4" required></textarea>
+          </div>
+          <button type="submit" id="wish-submit" class="btn-primary btn-full">
+            <span class="btn-text">Kirim Ucapan</span>
+            <span class="btn-loading hidden" aria-hidden="true">
+              <span class="spinner"></span> Mengirim...
+            </span>
+          </button>
+          <p id="wish-message-status" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── 14. THANKS ────────────────────────────────────────── -->
+    <section id="section-thanks" class="wedding-section section-thanks">
+      <div class="container-narrow text-center reveal" data-aos="zoom-in" data-aos-duration="800">
+        <div class="thanks-ornament-top" aria-hidden="true">❦</div>
+        <h2 class="thanks-title">Terima Kasih</h2>
+        <p id="thanks-text"      class="thanks-text"></p>
+        <p id="thanks-signature" class="thanks-signature"></p>
+        <div class="thanks-ornament-bottom" aria-hidden="true">❦</div>
+      </div>
+    </section>
+
+    <!-- ── 15. CLOSING (mirrors opening) ─────────────────────── -->
+    <section id="section-closing" class="wedding-section section-closing">
+      <div class="closing-content text-center reveal" data-aos="fade-up" data-aos-duration="800">
+        <p  id="closing-title"   class="closing-title"></p>
+        <div id="closing-initial" class="closing-initial"></div>
+        <h2 id="closing-names"  class="closing-names"></h2>
+        <p  id="closing-hashtag" class="closing-hashtag"></p>
+      </div>
+    </section>
+
+    <!-- ── 16. COPYRIGHT ─────────────────────────────────────── -->
+    <footer id="section-copyright" class="section-copyright">
+      <p id="copyright-text" class="copyright-text"></p>
+      <p class="copyright-made">Made with <span aria-label="love">♥</span> using Vite + Tailwind</p>
+    </footer>
+
+      </div><!-- /#secondary-pane -->
+    </div><!-- /.kat-layout -->
+
+  </main><!-- /#main-content -->
+
+</body>
+</html>
